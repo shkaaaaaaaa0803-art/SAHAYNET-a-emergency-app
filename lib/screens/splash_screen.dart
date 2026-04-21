@@ -1,71 +1,104 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+  late Animation<double> _opacityAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    );
+
+    _scaleAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
+    );
+
+    _opacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.5, curve: Curves.easeIn)),
+    );
+
+    _controller.forward();
+
+    // Navigate to Onboarding after 3 seconds
+    Timer(const Duration(seconds: 3), () {
+      if (mounted) {
+        Navigator.pushReplacementNamed(context, '/onboarding');
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF1D9E75),
-      body: SafeArea(
+      backgroundColor: Colors.white, // Clean white background
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.access_time, size: 80, color: Colors.white),
-            SizedBox(height: 20),
-
-            Text(
-              "SahayNet",
-              style: TextStyle(fontSize: 32, color: Colors.white, fontWeight: FontWeight.bold),
-            ),
-
-            Text(
-              "Community crisis response, fast.",
-              style: TextStyle(color: Colors.white70),
-            ),
-
-            SizedBox(height: 20),
-
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.white24,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text("Lucknow, Uttar Pradesh", style: TextStyle(color: Colors.white)),
-            ),
-
-            SizedBox(height: 30),
-
-            Container(
-              margin: EdgeInsets.symmetric(horizontal: 30),
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    "Allow location access to find nearby resources and volunteers",
-                    textAlign: TextAlign.center,
+            // Animated Safety Symbol
+            ScaleTransition(
+              scale: _scaleAnimation,
+              child: FadeTransition(
+                opacity: _opacityAnimation,
+                child: Container(
+                  padding: const EdgeInsets.all(25),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withOpacity(0.1),
+                    shape: BoxShape.circle,
                   ),
-                  SizedBox(height: 15),
-
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/onboarding');
-                    },
-                    child: Text("Allow location"),
+                  child: const Icon(
+                    Icons.security_rounded, // Safety symbol
+                    size: 100,
+                    color: Colors.red, // Red color as requested
                   ),
-
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/onboarding');
-                    },
-                    child: Text("Enter manually"),
-                  )
-                ],
+                ),
               ),
-            )
+            ),
+            const SizedBox(height: 24),
+            // App Name
+            FadeTransition(
+              opacity: _opacityAnimation,
+              child: const Text(
+                "SahayNet",
+                style: TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.w900, // Fixed: Using w900 instead of .black
+                  color: Colors.red, // Red color for the name
+                  letterSpacing: 1.5,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            // Tagline
+            FadeTransition(
+              opacity: _opacityAnimation,
+              child: Text(
+                "Your Safety, Our Priority",
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey[600],
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
           ],
         ),
       ),

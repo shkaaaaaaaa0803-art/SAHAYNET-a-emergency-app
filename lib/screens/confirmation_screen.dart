@@ -1,38 +1,33 @@
 import 'package:flutter/material.dart';
 
 class ConfirmationScreen extends StatelessWidget {
+  const ConfirmationScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: Color(0xFF1D9E75),
-        title: Text("Request submitted"),
+        backgroundColor: const Color(0xFF1D9E75),
+        title: const Text("Request submitted"),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
-            Icon(Icons.check_circle, color: Colors.green, size: 80),
-
-            SizedBox(height: 20),
-
-            Text(
+            const Icon(Icons.check_circle, color: Colors.green, size: 80),
+            const SizedBox(height: 20),
+            const Text(
               "Help is on the way",
               style: TextStyle(fontSize: 22, color: Colors.white),
             ),
-
-            SizedBox(height: 10),
-
-            Text(
+            const SizedBox(height: 10),
+            const Text(
               "Your request has been sent.\nYou will be notified.",
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white70),
             ),
-
-            SizedBox(height: 30),
-
+            const SizedBox(height: 30),
             Column(
               children: [
                 step("Request received", true),
@@ -41,14 +36,12 @@ class ConfirmationScreen extends StatelessWidget {
                 step("Help arrived", false),
               ],
             ),
-
-            SizedBox(height: 30),
-
+            const SizedBox(height: 30),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, '/dashboard');
               },
-              child: Text("Back to home"),
+              child: const Text("Back to home"),
             )
           ],
         ),
@@ -62,7 +55,7 @@ class ConfirmationScreen extends StatelessWidget {
         done ? Icons.check_circle : Icons.radio_button_unchecked,
         color: done ? Colors.green : Colors.grey,
       ),
-      title: Text(text, style: TextStyle(color: Colors.white)),
+      title: Text(text, style: const TextStyle(color: Colors.white)),
     );
   }
 }
