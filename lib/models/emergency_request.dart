@@ -6,6 +6,8 @@ class EmergencyRequest {
   final String userName;
   final String type;
   final String status;
+  final String severity; // Added field
+  final String? notes;
   final double latitude;
   final double longitude;
   final String? address;
@@ -17,6 +19,8 @@ class EmergencyRequest {
     required this.userName,
     required this.type,
     required this.status,
+    required this.severity,
+    this.notes,
     required this.latitude,
     required this.longitude,
     this.address,
@@ -29,6 +33,8 @@ class EmergencyRequest {
       'userName': userName,
       'type': type,
       'status': status,
+      'severity': severity,
+      'notes': notes,
       'latitude': latitude,
       'longitude': longitude,
       'address': address,
@@ -44,6 +50,8 @@ class EmergencyRequest {
       userName: data['userName'] ?? '',
       type: data['type'] ?? '',
       status: data['status'] ?? '',
+      severity: data['severity'] ?? 'Medium',
+      notes: data['notes'],
       latitude: (data['latitude'] as num).toDouble(),
       longitude: (data['longitude'] as num).toDouble(),
       address: data['address'],
@@ -57,6 +65,8 @@ class EmergencyRequest {
     String? userName,
     String? type,
     String? status,
+    String? severity,
+    String? notes,
     double? latitude,
     double? longitude,
     String? address,
@@ -68,6 +78,8 @@ class EmergencyRequest {
       userName: userName ?? this.userName,
       type: type ?? this.type,
       status: status ?? this.status,
+      severity: severity ?? this.severity,
+      notes: notes ?? this.notes,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       address: address ?? this.address,

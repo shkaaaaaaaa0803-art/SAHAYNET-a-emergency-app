@@ -5,6 +5,9 @@ class AppUser {
   final String name;
   final String email;
   final String? phone;
+  final String? role;
+  final String? bloodGroup;
+  final Map<String, dynamic>? address;
   final DateTime createdAt;
 
   AppUser({
@@ -12,6 +15,9 @@ class AppUser {
     required this.name,
     required this.email,
     this.phone,
+    this.role,
+    this.bloodGroup,
+    this.address,
     required this.createdAt,
   });
 
@@ -21,6 +27,9 @@ class AppUser {
       'name': name,
       'email': email,
       'phone': phone,
+      'role': role,
+      'bloodGroup': bloodGroup,
+      'address': address,
       'createdAt': createdAt,
     };
   }
@@ -29,10 +38,15 @@ class AppUser {
     final data = doc.data() as Map<String, dynamic>;
     return AppUser(
       uid: data['uid'] ?? '',
-      name: data['name'] ?? '',
+      name: data['fullName'] ?? data['name'] ?? '',
       email: data['email'] ?? '',
       phone: data['phone'],
-      createdAt: (data['createdAt'] as Timestamp).toDate(),
+      role: data['role'],
+      bloodGroup: data['bloodGroup'],
+      address: data['address'],
+      createdAt: data['createdAt'] != null
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
     );
   }
 }

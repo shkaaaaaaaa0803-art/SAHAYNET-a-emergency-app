@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "9212095362",
+    "project_id": "sahaynet-abdee",
+    "storage_bucket": "sahaynet-abdee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9212095362:android:251fd50b67bb10c5bf7d9b",
+        "android_client_info": {
+          "package_name": "com.example.sahaynet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0fi9hoxfaAsyov7J6x1I9GgQiRiSkGdw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

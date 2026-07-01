@@ -1,14 +1,25 @@
 import 'package:flutter/material.dart';
-
-// Import screens
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'screens/splash_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/confirmation_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/responder_profile_screen.dart';
+import 'screens/chat_screen.dart';
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    // Already initialized — ignore
+  }
+
   runApp(const SahayNetApp());
 }
 
@@ -27,12 +38,13 @@ class SahayNetApp extends StatelessWidget {
       ),
       initialRoute: '/splash',
       routes: {
-        '/splash': (ctx) => const SplashScreen(),
-        '/onboarding': (ctx) => const OnboardingScreen(),
-        '/login': (ctx) => const LoginScreen(),
-        '/dashboard': (ctx) => const DashboardScreen(),
-        '/confirmation': (ctx) => const ConfirmationScreen(),
-        '/profile': (ctx) => const ProfileScreen(),
+        '/splash':              (ctx) => const SplashScreen(),
+        '/onboarding':          (ctx) => const OnboardingScreen(),
+        '/login':               (ctx) => const LoginScreen(),
+        '/dashboard':           (ctx) => const DashboardScreen(),
+        '/confirmation':        (ctx) => const ConfirmationScreen(),
+        '/profile':             (ctx) => const ProfileScreen(),
+        '/responder_profile':   (ctx) => const ResponderProfileScreen(),
       },
     );
   }
